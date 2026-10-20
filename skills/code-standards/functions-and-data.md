@@ -44,7 +44,7 @@ Business rules that do not need I/O (price math, due date rules, grouping, permi
     return { value: undefined, done: true }
   }
   ```
-- No early `return` and no guard `continue` in a loop. Put the rest of the work in the `else` branch.
+- No guard `if` that ends in `return`, `throw`, `continue` or `break` with more code after it. Put the rest of the work in the `else` branch.
 - In languages with braced blocks, every `if`, `else` and loop body has braces, even for one line. Elsewhere, use the language's own block syntax.
 - One job per function. If you need "and" to describe it, split it.
 - Keep functions small: about 50 lines at most, not counting blank lines. Move each step into a function named after what it does. The larger function then reads as a short list of steps, and each step can be read, tested and debugged alone.

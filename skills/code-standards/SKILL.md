@@ -20,7 +20,7 @@ These rules apply to every language and every project, so code reads the same ev
 - Model anything with states as a tagged union and handle every case.
 - Money is an integer in the smallest unit. Time is sent and stored as ISO 8601 UTC.
 - Transforms (map, filter, find, some, reduce) over loops that push into a variable. See [functions-and-data.md](functions-and-data.md).
-- Branch with `if` / `else if` / `else`. No early `return` or guard `continue`, so a reader can skip the blocks that do not apply. In languages with braced blocks, every `if`, `else` and loop body has braces. See [functions-and-data.md](functions-and-data.md).
+- Branch with `if` / `else if` / `else`. No guard `if` that ends in `return`, `throw`, `continue` or `break`, so a reader can skip the blocks that do not apply. In languages with braced blocks, every `if`, `else` and loop body has braces. See [functions-and-data.md](functions-and-data.md).
 - Small functions, one job each, named after what they do. A larger function reads as a short list of calls to them, so its intent is clear. See [functions-and-data.md](functions-and-data.md).
 - Run independent I/O at the same time. Every network call has a timeout. See [errors-and-async.md](errors-and-async.md).
 - Folders by feature or domain first, then by layer inside. See [modules-and-files.md](modules-and-files.md).
@@ -36,7 +36,7 @@ These rules apply to every language and every project, so code reads the same ev
 - Retrying forever, or retrying an operation that is not safe to repeat.
 - Default exports, re-export-only "barrel" files, or namespace imports.
 - Code that does work at import time.
-- An early `return` or guard `continue`, an `if`, `else` or loop body without braces (in languages with braced blocks), or an immediately invoked function. See [functions-and-data.md](functions-and-data.md).
+- A guard `if` that ends in `return`, `throw`, `continue` or `break`, an `if`, `else` or loop body without braces (in languages with braced blocks), or an immediately invoked function. See [functions-and-data.md](functions-and-data.md).
 
 ## Topic files
 Load only the one your task touches.
