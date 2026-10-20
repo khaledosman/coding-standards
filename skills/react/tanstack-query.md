@@ -12,16 +12,18 @@ How the rules in [frontend-standards, data-fetching.md](../frontend-standards/da
 ## Loading and errors
 ```tsx
 const { data, isPending, isError, error } = useTasks()
-if (isPending && !data) return <TaskListSkeleton />
+if (isPending) return <TaskListSkeleton />
 if (isError && !data) return <ErrorState code={error.code} />
 return <TaskList tasks={data.items} />
 ```
-- Always `&& !data`. `isPending` turns true again when a key changes, and a bare check blanks a screen that already has data.
+- In v5, `isPending` means "no data yet", so it needs no `&& !data`.
+- `isError && !data`: a failed refetch keeps its data. Keep showing it and report the error with a toast.
+- A new key starts with no data, so the screen goes back to the skeleton. To keep the old screen on a key change, set `placeholderData: (previous) => previous`.
 - Do not use `isLoading` for guards.
 
 ## Lists
 - Cursor pagination with `useInfiniteQuery` and `getNextPageParam` from `nextCursor`.
-- Filtered lists keep the old data while new data loads: `placeholderData: (previous) => previous`.
+- Filtered lists keep the old data while new data loads (`placeholderData`, see above).
 
 ## Mutations
 - Write a fresh object from the response with `setQueryData`. Invalidate with `invalidateQueries`.

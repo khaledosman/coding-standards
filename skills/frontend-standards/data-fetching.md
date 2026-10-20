@@ -16,16 +16,17 @@ One module exports the only function the app uses to call the REST API.
 - Every query key root is a constant in one file. Never an inline string.
 - Components call named query hooks or functions (`useTasks()`), never the cache library with an inline fetch function.
 - Set how long data stays fresh on purpose for each query, with a short comment if it is not obvious: seconds for data that changes often (a balance), minutes for data that rarely changes (plans, a catalog).
-- Do not auto retry 401, 403, 404 or 429 (see code-standards, errors-and-async.md for 429). Retry other failed reads up to 2 times.
+- Auto retry failed reads up to 2 times only for network errors, 408 and 5xx. Never auto retry other 4xx, including 429 (see code-standards, errors-and-async.md).
 
 ## Loading and errors
-- Show the skeleton only when there is no data yet, and the error state only when there is no data to show. A query can go back to "pending" when its key changes, and a bare pending check blanks a screen that already has data.
+- Show the skeleton while there is no data yet ("pending"). Show the error state only when there is no data to show: a failed refetch keeps the old data, so keep showing it with a toast.
+- When a key changes (a new filter or page), the new key has no data yet. To keep the old screen while it loads, keep the previous data as a placeholder.
 - Skeletons follow layout-stability.md.
 - Every error, from a query or a mutation, is shown to the user (toast or inline) with text from the error code. Never swallow it.
 
 ## Lists and pagination
 - Lists use cursor pagination from the API, shown with an infinite scroll.
-- Filtered lists keep the old data while new data loads.
+- Filtered lists keep the old data while new data loads (placeholder from the previous data, see above).
 - Never fetch a whole collection to filter, sort or count it in the app. If the API does not offer what the screen needs, change the API.
 - A screen that needs data from several resources gets one endpoint shaped for it, not several requests joined in the app.
 

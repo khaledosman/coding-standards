@@ -37,11 +37,11 @@ A path names a resource. The HTTP method is the verb.
 | DELETE | delete | none | `204` with no body |
 
 - PUT replaces. Fields left out of the body are reset, not kept. Use it for a whole document or settings object (`PUT /v1/me/settings`). Never use PUT for a partial update. That is PATCH.
-- GET, PUT, PATCH and DELETE are safe to repeat. POST is not: POSTs that create money-related records (payments, balance grants) use an idempotency key.
-- The controller calls the service method with the matching verb: `GET /v1/projects` calls `listProjects`, `POST /v1/projects` calls `createProject`.
+- GET, PUT and DELETE are idempotent (safe to repeat). A PATCH is safe to repeat only when it sets absolute values (`{ "status": "done" }`), never when it adds or increments. POST is not: POSTs that create money-related records (payments, balance grants) use an idempotency key.
+- The controller calls the service method for the action. Services name the business action (`archiveProject`). A plain CRUD service may use `list`, `create`, `update`, `delete`: `GET /v1/projects` calls `listProjects`, `POST /v1/projects` calls `createProject` (see code-standards, naming.md).
 
 ## Schemas
-- Every route declares `params`, `querystring`, `body` and `response` schemas.
+- Every route declares schemas for params, query, body and every response.
 - Schemas a client also uses come from the shared package. Backend-only schemas live in `<domain>Schemas`.
 - Input bounds and unknown fields follow code-standards, types-and-data.md.
 

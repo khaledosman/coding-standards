@@ -30,8 +30,8 @@
 ## Atomic conditional update
 ```ts
 const { count } = await tx.balance.updateMany({
-  where: { userId, availableCents: { gte: amountCents } },
-  data: { availableCents: { decrement: amountCents }, reservedCents: { increment: amountCents } },
+  where: { userId, availableMicros: { gte: amountMicros } },
+  data: { availableMicros: { decrement: amountMicros }, reservedMicros: { increment: amountMicros } },
 })
 if (count === 0) throw new AppError("BALANCE_EXHAUSTED", "Not enough balance")
 ```
@@ -51,9 +51,10 @@ Prisma returns `null` for nullable columns. Repositories convert it before retur
 ## Migrations
 - Change `schema.prisma`, run `prisma migrate dev --name <change>` (through the package's `db:migrate` script), and commit the migration folder in the same change.
 - Production runs `prisma migrate deploy` before the new code starts, as its own step or container.
-- CI checks that the schema and migrations match: `prisma migrate diff --from-migrations prisma/migrations --to-schema-datamodel prisma/schema.prisma --shadow-database-url ... --exit-code`.
+- CI checks that the schema and migrations match: `prisma migrate diff --from-migrations prisma/migrations --to-schema prisma/schema.prisma --exit-code` (exit code 2 means they differ). The shadow database URL is set in `prisma.config.ts` (`datasource.shadowDatabaseUrl`).
 - CI runs `prisma migrate reset --force` on an empty database to prove all migrations apply.
 
 ## Generated client
 - Generate the client into `src/generated/` on install (`postinstall: prisma generate`). Do not commit it. Exclude it from lint.
-- Set the pool size with `connection_limit` in the database URL to match the database plan.
+- The client uses the `pg` driver adapter: `new PrismaClient({ adapter: new PrismaPg({ connectionString, max }) })` in `plugins/db.ts`. Set the pool size with `max` to match the database plan.
+- Prisma settings (schema path, migrations path, datasource URL) live in `prisma.config.ts`.

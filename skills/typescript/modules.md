@@ -6,8 +6,7 @@ The general rules (named exports, no barrels, no namespace imports, no side effe
 ```ts
 export function formatDueDate(dueDate: string): string { ... }
 ```
-- `React.lazy` needs a default, so map the named export instead:
-  `lazy(() => import("#/features/projects/ProjectPage.tsx").then((module) => ({ default: module.ProjectPage })))`
+- A library API that needs a default export (`React.lazy`) maps the named export at the call site (see the react skill).
 - Framework config files that require a default export (`*.config.ts`) are the only exception. The lint config allows it only there (see tooling.md).
 - An SDK whose docs require `import * as Sentry` style imports is the only namespace exception, with a comment.
 

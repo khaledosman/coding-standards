@@ -16,9 +16,22 @@ Every Node job starts the same way:
 | Workflow | Trigger |
 |---|---|
 | checks (`ci.yml`) | `pull_request`, and `push` to `main` |
-| deploys | `push` to `main`, after `ci.yml` passes (`workflow_run`, or a job that `needs` the checks) |
+| deploys | `push` to `main`, after the checks pass: a deploy job that `needs` the check jobs in the push workflow, or `workflow_run` limited as below |
 | store builds | a release tag, or `workflow_dispatch` |
 | store promotion | `workflow_dispatch` only, in the `production` environment |
+
+## Deploys after `workflow_run`
+`workflow_run` fires when any run of the named workflow ends, including failed runs and runs from pull requests (also from forks), and it runs with the default branch's secrets. A deploy that uses it must limit both:
+```yaml
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+jobs:
+  deploy:
+    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'
+```
 
 ## Environments
 - A job that uses production secrets sets `environment: production`. The environment has the owner as a required reviewer and allows only `main`.

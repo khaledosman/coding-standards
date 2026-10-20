@@ -30,4 +30,4 @@ Also apply [typescript](../typescript/SKILL.md), and [testing-standards](../test
 ## Topic files
 - [fastify.md](fastify.md): app factory, plugins, controllers, type provider, error handler, OpenAPI and Scalar, CORS, helmet, rate limits, pino and redaction, WebSockets, running, shutdown hooks
 - [prisma.md](prisma.md): schema mapping, ids and timestamps, query patterns, raw SQL, transactions and the `Db` type, migrations, the generated client
-- [testing.md](testing.md): `buildApp` with fakes, `app.inject`, Testcontainers, clean database per file, counting queries
+- [testing.md](testing.md): `createTestApp` with fakes, `app.inject`, Testcontainers, isolated test data, counting queries

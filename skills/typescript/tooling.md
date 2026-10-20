@@ -22,9 +22,10 @@ Every TypeScript project uses these unless a framework requires its own tool (sa
   | no floating promises | `typescript/no-floating-promises`, `typescript/no-misused-promises` |
   | named exports only (override for `*.config.ts`) | `import/no-default-export` |
   | no namespace imports | `import/no-namespace` |
-  | no barrel files | `oxc/no-barrel-file` |
-  | file extensions in imports | the import extensions rule |
+  | no `export *` | `oxc/no-barrel-file` with `{ "threshold": 0 }` (the default of 100 lets almost every file through) |
+  | file extensions in imports | `import/extensions` |
   | layer import rules per folder | `no-restricted-imports` in per-folder overrides |
+- oxlint has no rule for barrel files made of `export { x } from` lines. Catch those in review: an `index.ts` that only re-exports is a finding.
 - ESLint plugins that oxlint does not cover natively (like the React Compiler rules in `eslint-plugin-react-hooks`) run through oxlint's JS plugin support. Never add ESLint next to oxlint for them.
 - Format: 2 spaces, line width 120, double quotes, no semicolons.
 
@@ -43,6 +44,6 @@ A project that already uses Biome may keep it. Do not mix Biome with oxlint or o
 
 ## Node runs TypeScript directly
 - The backend runs `.ts` files with Node's built-in type stripping. No build step, no `tsx`, no `ts-node`.
-- Development uses `node --watch`. Production runs `node src/server.ts`.
+- Development uses `node --watch`. The exact commands for a Fastify API are in the fastify-prisma skill (fastify.md, Running).
 - That is why `erasableSyntaxOnly` and file extensions in imports are required (see compiler-and-types.md and modules.md).
 - The Node version comes from `.nvmrc` at the repo root and `engines` in the root `package.json`.

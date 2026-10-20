@@ -6,7 +6,7 @@ Nothing on screen should jump. A shift makes the user tap the wrong thing and lo
 - Every element that loads later gets its final size up front: images and illustrations have `width` and `height` (or `aspect-ratio`), embeds and players have a fixed box.
 - A skeleton has the exact size of the content it replaces. A skeleton that is shorter than the content is worse than none, because everything below it jumps.
 - A lazy-loading fallback for something on screen at load is a placeholder with the final size. For something the user just opened, render nothing (see performance.md).
-- Lists keep their height while the next page loads (see data-fetching.md). Never blank a list to a skeleton on refetch.
+- Lists keep their height while the next page loads (see data-fetching.md). Never blank a list to a skeleton on a refetch or a key change.
 - Reserve the space for an error or empty message where the content would be, so the layout around it does not move.
 
 ## Never push content down

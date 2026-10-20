@@ -16,7 +16,7 @@ A change merges only when all of these pass.
 
 ## Speed
 - Cache the package manager store and container layers.
-- Cancel an outdated run when a newer push to the same branch starts.
+- Cancel an outdated check run when a newer push to the same branch starts. Deploys and releases queue instead: cancelling one halfway (after migrations, before the new code) leaves a broken state.
 - Run only the jobs for packages a change touches when that saves real time. Never skip checks on `main`.
 
 ## Deploys
@@ -41,4 +41,4 @@ A change merges only when all of these pass.
 
 ## Cost
 - Expensive runners (macOS for iOS builds) run only in release workflows, never on every pull request.
-- Cancel outdated runs.
+- Cancel outdated check runs (see above).

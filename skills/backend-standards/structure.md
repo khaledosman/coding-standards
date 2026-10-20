@@ -26,7 +26,7 @@ Schemas that a client also uses live in the shared package, not in the backend.
 | Layer | Does | May use | Must not |
 |---|---|---|---|
 | Controller | The HTTP edge. See "Thin controllers" below | services, schemas | database, business rules, transactions, `try`/`catch` for error responses |
-| Service | All business logic. Decides what happens, opens transactions | repositories, vendors, other services, pure helpers | database client, web framework, `request`/`reply`, HTTP status codes |
+| Service | All business logic. Decides what happens, opens transactions | repositories, vendors, other services, pure helpers, the db handle only to open a transaction and pass it to repositories | queries with the db handle, web framework, `request`/`reply`, HTTP status codes |
 | Repository | One query or a few related queries | database client | business rules, vendor calls, other repositories |
 | Vendor adapter | Talks to one outside service | HTTP client, vendor SDK | database |
 
@@ -61,7 +61,7 @@ Business logic lives in services so it can be called from anywhere: controllers,
 - A service takes plain typed input (`{ userId, projectId }`), never a framework request.
 - It returns domain objects, never HTTP responses.
 - It throws domain errors with a code and a message, never an HTTP status (see "Errors stay in their layer").
-- Test business rules by calling the service directly. Test the controller through HTTP.
+- Which tests to write is in testing-standards, like-a-user.md (route tests through HTTP by default, service unit tests only for logic with many cases).
 - Repositories return plain typed objects with `null` already converted (see code-standards, types-and-data.md). Never return full database rows to a service that does not need every column.
 - Cross-domain work goes through the other domain's service, not its repository.
 
