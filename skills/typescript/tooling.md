@@ -1,0 +1,48 @@
+# Tooling
+
+## Default toolchain
+Every TypeScript project uses these unless a framework requires its own tool (say why in the PR):
+| Job | Tool | Not |
+|---|---|---|
+| Packages and workspaces | pnpm | npm, yarn |
+| Dev server and frontend builds | Vite | webpack, Create React App, Parcel |
+| Tests | Vitest (and Playwright for end to end, see the vitest-playwright skill) | Jest, Mocha |
+| Lint | oxlint with type-aware rules on | ESLint |
+| Format | oxfmt | Prettier |
+| Running backend TypeScript | Node directly (see below) | tsx, ts-node, a build step |
+
+## Lint and format
+- oxlint lints with type-aware rules on (they use the real TypeScript compiler). oxfmt formats.
+- Root scripts: `lint` runs oxlint and the oxfmt check, `lint:fix` fixes what both can. CI runs `lint`.
+- These rules stay on as errors, because they enforce the standards:
+  | Standard | Rule |
+  |---|---|
+  | no `any` | `typescript/no-explicit-any` |
+  | no non-null `!` | `typescript/no-non-null-assertion` |
+  | no floating promises | `typescript/no-floating-promises`, `typescript/no-misused-promises` |
+  | named exports only (override for `*.config.ts`) | `import/no-default-export` |
+  | no namespace imports | `import/no-namespace` |
+  | no barrel files | `oxc/no-barrel-file` |
+  | file extensions in imports | the import extensions rule |
+  | layer import rules per folder | `no-restricted-imports` in per-folder overrides |
+- ESLint plugins that oxlint does not cover natively (like the React Compiler rules in `eslint-plugin-react-hooks`) run through oxlint's JS plugin support. Never add ESLint next to oxlint for them.
+- Format: 2 spaces, line width 120, double quotes, no semicolons.
+
+## Biome (accepted fallback)
+A project that already uses Biome may keep it. Do not mix Biome with oxlint or oxfmt in one repo.
+- `biome check .` in CI, `biome check --write .` to fix.
+- The same rules stay on as errors: `noExplicitAny`, `noNonNullAssertion`, `noFloatingPromises`, `noDefaultExport` (with an override for `*.config.ts`), `noNamespaceImport`, `noBarrelFile`, `noReExportAll`, `useImportExtensions`, and `noRestrictedImports` overrides per folder.
+- Same format settings as above.
+
+## pnpm
+- pnpm workspaces for every repo with more than one package. Run commands from the repo root.
+- The lockfile is committed. CI installs with `pnpm install --frozen-lockfile`.
+- Set `minimumReleaseAge` so brand-new package versions are not installed right away.
+- CI runs `pnpm audit --audit-level high` and fails on high severity.
+- Root scripts that every repo has: `lint`, `lint:fix`, `typecheck`, `test`.
+
+## Node runs TypeScript directly
+- The backend runs `.ts` files with Node's built-in type stripping. No build step, no `tsx`, no `ts-node`.
+- Development uses `node --watch`. Production runs `node src/server.ts`.
+- That is why `erasableSyntaxOnly` and file extensions in imports are required (see compiler-and-types.md and modules.md).
+- The Node version comes from `.nvmrc` at the repo root and `engines` in the root `package.json`.
