@@ -11,7 +11,7 @@ How to apply [code-standards](../code-standards/SKILL.md) in TypeScript. The gen
 
 **Always**
 - `strict` with `noUncheckedIndexedAccess` and the other settings in [compiler-and-types.md](compiler-and-types.md). `typecheck` must pass.
-- camelCase for variables, functions, object keys and JSON fields. PascalCase for types and components. SCREAMING_SNAKE_CASE for true constants.
+- camelCase for variables, functions, object keys and JSON fields. PascalCase for types and components. SCREAMING_SNAKE_CASE for true constants. File names: `PascalCase.tsx` for a component, `useCamelCase.ts` for a hook, `camelCase.ts` for other modules.
 - Zod schemas at every boundary. Derive types with `z.infer`. See [compiler-and-types.md](compiler-and-types.md).
 - `unknown` at an untyped boundary, then narrow it.
 - A fixed set of values is an `as const` array plus a derived union and `z.enum`.

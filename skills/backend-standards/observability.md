@@ -4,7 +4,7 @@
 - Use the framework's structured logger: the request logger inside requests, the app logger elsewhere. Never print to stdout by hand.
 - Log structured fields, not built strings: `log.info({ projectId, durationMs }, "export finished")`.
 - Messages are short, lowercase, and describe the event.
-- Levels: `error` needs action, `warn` is unusual but handled, `info` is a normal important event, `debug` is for local work only.
+- Levels: `error` needs action, `warn` is unusual but handled, `info` is a normal important event, `debug` is for local work only. `fatal` is only for a failure that stops the process (startup failed, shutdown timed out).
 
 ## Never log
 - secrets, API keys, tokens, cookies, tickets, one-time codes, passkey data

@@ -18,10 +18,10 @@ Do not add a file that only re-exports other files (`index.ts`, `__init__.py` fu
 Where the language requires a module file (Rust `mod.rs`, Python packages), keep it to what the language needs.
 
 ## No namespace imports
-No "import everything as x". Use named imports. A library whose docs require a namespace import is the only exception, and it needs a comment.
+In languages with named imports (TypeScript, JavaScript, Python `from x import y`), import the names you use, not "everything as x". A library whose docs require a namespace import is the only exception, and it needs a comment. Languages where every import is a package namespace (Go, `import json` in Python for the standard library) follow their own idiom.
 
 ## One main thing per file
-- One component, class or main function per file. The file is named after it.
+- One component, class or main function per file, and the file is named after it. In languages where a file holds a package's related functions (Go, Rust), follow the language's package convention instead.
 - Small private helpers used only by that thing may stay in the same file.
 - A file over about 250 lines is a sign it does more than one job. Split it in the change that would make it bigger.
 

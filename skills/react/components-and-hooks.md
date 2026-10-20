@@ -2,7 +2,14 @@
 
 ## React Compiler
 Every React project turns on the React Compiler. It memoizes components and values at build time.
-- With Vite, add `babel-plugin-react-compiler` to the React plugin's Babel config, for the whole app (not opt-in per file).
+- With Vite 8 and `@vitejs/plugin-react` 6, run the compiler through the Babel plugin for Rolldown, for the whole app (not opt-in per file):
+  ```ts
+  import babel from "@rolldown/plugin-babel"
+  import react, { reactCompilerPreset } from "@vitejs/plugin-react"
+
+  plugins: [react(), babel({ presets: [reactCompilerPreset()] })]
+  ```
+  Dev dependencies: `@rolldown/plugin-babel`, `babel-plugin-react-compiler`, `@babel/core`.
 - Turn on the compiler's lint rules (from `eslint-plugin-react-hooks`) in the project's linter, so code the compiler would skip fails lint instead of silently running unoptimized.
 - Write the plain expression by default.
 - Use `useMemo`, `useCallback` or `React.memo` only with a reason: an expensive calculation you can measure, a value a third-party library checks by identity, or a component the compiler skipped. Add a short comment with the reason.

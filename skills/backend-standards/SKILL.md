@@ -39,7 +39,7 @@ Load only the ones your task touches.
 - [structure.md](structure.md): layers, errors stay in their layer, thin controllers, services outside the transport, dependency injection, transactions, config, startup, health and shutdown
 - [api-design.md](api-design.md): paths, methods (PUT vs PATCH), query params, schemas, response shape, pagination, errors and status codes, generated docs
 - [database.md](database.md): schema rules, N+1, letting the database do the work, indexes, atomic updates, transactions, migrations, connections
-- [security.md](security.md): identity and ownership, auth sessions, one-time codes, socket tickets, CORS and headers, rate limits, webhooks, AI input and output, secrets, data minimization, dependencies
+- [security.md](security.md): identity and ownership, auth sessions, one-time codes, passkeys, socket tickets, CORS and headers, rate limits, webhooks, AI input and output, secrets, data minimization, dependencies, outbound requests (SSRF), file uploads, parsing untrusted data, passwords, database access
 - [performance.md](performance.md): event loop, concurrency, bounded memory, caching, HTTP, streaming, measuring
 - [observability.md](observability.md): logging, the never-log list, redaction, request ids, error tracking without personal data, alerts
 - [metered-usage.md](metered-usage.md): reserve, call, settle or release for paid APIs, ledger, prices, fail closed, background jobs, tests owed

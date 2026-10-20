@@ -5,7 +5,7 @@ These rules use Docker terms. They apply to any OCI image builder.
 ## Base images
 - Use Alpine images by default, at their newest release. They are small and pull fast.
 - Use a `-slim` (Debian) image when a dependency needs glibc (many Python wheels, some native modules). On Alpine those build from source, which makes the build slower and the image bigger.
-- Pin every base image to an exact version, including the OS release: `node:26-alpine3.24`, not `node:alpine` or `latest`.
+- Pin every base image to an exact version, including the OS release: `<runtime>:<version>-alpine<release>`, not `<runtime>:alpine` or `latest`.
 - Update the shared OS version for all images in one change.
 
 ## Build
@@ -22,11 +22,11 @@ These rules use Docker terms. They apply to any OCI image builder.
 - Settings that a frontend bundler inlines are build arguments. Settings the server reads at start are runtime environment variables.
 
 ## Start and stop
-- Write `CMD` and `ENTRYPOINT` in exec form (`CMD ["node", "src/server.ts"]`), never shell form. In shell form `SIGTERM` goes to the shell, not the app, so graceful shutdown never runs.
-- The app runs as the main process. If it starts child processes, add an init process (`tini`, or `init: true` in compose) so signals reach them and zombies are cleaned up.
-- The stop grace period (`stop_grace_period` in compose, `terminationGracePeriodSeconds` in Kubernetes) is longer than the app's own shutdown time limit. Otherwise the app is killed mid-shutdown.
+- Write `CMD` and `ENTRYPOINT` in exec form (`CMD ["<binary>", "<entry>"]`), never shell form. In shell form `SIGTERM` goes to the shell, not the app, so graceful shutdown never runs.
+- The app runs as the main process. If it starts child processes, add an init process (for example `tini`, or `init: true` in compose) so signals reach them and zombies are cleaned up.
+- The stop grace period (for example `stop_grace_period` in compose, `terminationGracePeriodSeconds` in Kubernetes) is longer than the app's own shutdown time limit. Otherwise the app is killed mid-shutdown.
 - `HEALTHCHECK` checks liveness only. Traffic waits for readiness (see backend-standards, structure.md).
-- Services that need another service start after it is healthy (`depends_on` with `condition: service_healthy`), not only after it started.
+- Services that need another service start after it is healthy (for example `depends_on` with `condition: service_healthy` in compose), not only after it started.
 
 ## Migrations
 Migrations run in their own target or job before the service starts. Never inside the service process at startup.

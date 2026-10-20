@@ -9,7 +9,7 @@ For any feature that calls a paid API (AI models, speech, SMS, maps) on behalf o
 ## Tables
 | Table | Holds | Changes |
 |---|---|---|
-| `balances` | one row per user: `available`, `reserved` | atomic conditional updates only |
+| `balances` | one row per user: `available_micros`, `reserved_micros` | atomic conditional updates only |
 | `reservations` | open holds for one unit of work: amount, owner, created at | created, then settled or released |
 | `ledger` | every balance change: amount (+/-), reason, source id | append only |
 | `usage_events` | every vendor call: vendor, unit, amount, price, cost | append only |

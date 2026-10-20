@@ -22,7 +22,7 @@ if (u.sub && !p.arch) await arch(t, true)
 
 ## Files
 - A file is named after the main thing it holds: `TaskCard.tsx` holds `TaskCard`, `formatDueDate.ts` holds `formatDueDate`.
-- Use the language's casing for file names. Where the language has no rule (TypeScript), use `PascalCase` for components and `camelCase` for other modules.
+- Use the language's casing for file names. The stack skill sets it where the language has no rule.
 - A test file has the same name plus the language's test marker: `taskService.test.ts`, `test_task_service.py`, `task_service_test.go`.
 - No dots inside the base name for roles (`task.service.ts` is wrong, `taskService.ts` is right). The role is part of the name.
 
@@ -33,7 +33,7 @@ One concept keeps one name from the database to the screen. Only the casing chan
 |---|---|---|
 | Database table | snake_case, plural | `task_comments` |
 | Database column | snake_case | `project_id`, `created_at` |
-| Code | the language's casing | `projectId` (TS, Go), `project_id` (Python, Rust) |
+| Code | the language's casing | `projectId` (TS), `projectID` (Go), `project_id` (Python, Rust) |
 | JSON field | camelCase | `projectId`, `createdAt` |
 | URL path | lowercase, plural nouns, kebab-case for multi-word | `/v1/projects/:projectId/tasks` |
 | Query parameter | camelCase, like JSON | `?isDone=true` |
@@ -59,7 +59,7 @@ The stack skill adds rows for its tools (ORM models, environment variables). The
 | Where | Verbs | Examples |
 |---|---|---|
 | Repository (database) | `find` (one, may be absent), `list` (many), `count`, `insert`, `update`, `delete`, `has` (exists), or a precise verb for other queries (`pingDatabase`) | `findTaskById`, `listComments`, `countOpenTasks`, `hasActiveSubscription` |
-| Service (business) | the business action, as a user or product person would say it | `assignTask`, `archiveProject`, `payInvoice`, `inviteMember` |
+| Service (business) | the business action, as a user or product person would say it. A plain CRUD service may use `list`, `create`, `update`, `delete` | `assignTask`, `archiveProject`, `payInvoice`, `listProjects` |
 | Vendor adapter | the outside action | `sendEmail`, `chargeCard`, `transcribe` |
 | Pure helper | `format`, `parse`, `to`, `estimate`, `calculate`, `is`/`has` | `formatDueDate`, `parseInvoice`, `calculateTotalCents` |
 | UI data hook (read) | `use` plus the data, a noun | `useTasks`, `useProject` |

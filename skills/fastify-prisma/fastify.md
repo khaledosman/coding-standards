@@ -25,7 +25,7 @@ export const taskController: FastifyPluginAsyncZod<{ taskService: TaskService }>
 ```
 - `buildApp` builds the services and registers each controller with them: `app.register(taskController, { taskService })`. Typed, no `decorate`.
 - Set the validator and serializer compilers from `fastify-type-provider-zod` once in `buildApp`.
-- Use `z.strictObject` for bodies so unknown fields are rejected.
+- Bodies use `z.strictObject` (see typescript, compiler-and-types.md).
 
 ## Error handler
 - `plugins/errorHandler.ts` sets `setErrorHandler`. It maps each `AppError` code to its HTTP status in one table, `HTTP_STATUS_BY_ERROR_CODE`, typed as `Record<ErrorCode, number>`, so a new code fails the build until it has a status.
@@ -44,7 +44,7 @@ export const taskController: FastifyPluginAsyncZod<{ taskService: TaskService }>
 - `@fastify/cors` with an explicit origin list from config. `credentials` off.
 - `@fastify/helmet` on.
 - `@fastify/compress` for JSON responses. Do not compress audio or other binary frames.
-- `@fastify/rate-limit` registered globally in `app.ts`. Defaults from config (`RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`). Use `keyGenerator` to key by `request.user.id` when present, else `request.ip`.
+- `@fastify/rate-limit` registered globally in `app.ts`. Defaults from config (`RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`). Use `keyGenerator` to key by `request.user.id` when present, else `request.ip`. Register it with `hook: "preHandler"` so it runs after auth sets `request.user`. With the default `onRequest` hook every user is keyed by IP.
 - Per-route limits: `config: { rateLimit: { max, timeWindow } }`. Health routes: `config: { rateLimit: false }`.
 - Set `trustProxy` from config (`TRUST_PROXY`) when running behind a load balancer.
 - 429 replies use the standard error body and send `Retry-After`.
@@ -63,8 +63,9 @@ export const taskController: FastifyPluginAsyncZod<{ taskService: TaskService }>
 - Keep per-socket state in a `Map` and delete the entry in the `close` handler.
 
 ## Running
-- Node runs `src/server.ts` directly. Development: `node --watch src/server.ts`. Production: `node src/server.ts`. No build step.
-- Error tracking loads first: `node --import ./src/instrument.ts src/server.ts`.
+- Node runs `src/server.ts` directly. No build step. Error tracking loads first through `--import`, in every command:
+  - Development: `node --import ./src/instrument.ts --watch src/server.ts`
+  - Production (`start` script and the Dockerfile `CMD`): `node --import ./src/instrument.ts src/server.ts`
 - `connectDb` retries with backoff up to `DB_CONNECT_ATTEMPTS` times.
 - No sync calls in request paths: `readFileSync`, `pbkdf2Sync`, `zlib.*Sync`. Use the async versions. `crypto.randomBytes` for a token and a SHA-256 of a short string are fine.
 

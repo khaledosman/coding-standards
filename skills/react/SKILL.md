@@ -14,7 +14,7 @@ Applies [frontend-standards](../frontend-standards/SKILL.md) to React. This skil
 - Turn on the React Compiler for the whole app, and its lint rules. See [components-and-hooks.md](components-and-hooks.md).
 - Follow the rules of hooks strictly. The React Compiler silently skips components that break them. See [components-and-hooks.md](components-and-hooks.md).
 - Server data goes through TanStack Query hooks in `src/shared/api/`. See [tanstack-query.md](tanstack-query.md).
-- Guard loading with `isPending && !data`, never `isPending` alone.
+- Guard with `isPending` for the skeleton and `isError && !data` for the error state. Keep old data on a key change with `placeholderData`. See [tanstack-query.md](tanstack-query.md).
 - Every effect that starts something (listener, timer, subscription) returns a cleanup.
 - Callback props are named `onX`. See [events.md](events.md).
 - Pages are lazy loaded with the named export mapped to `default`. See [routing.md](routing.md).
