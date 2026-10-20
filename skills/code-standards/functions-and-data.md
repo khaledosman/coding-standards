@@ -45,8 +45,10 @@ Business rules that do not need I/O (price math, due date rules, grouping, permi
   }
   ```
 - No early `return` and no guard `continue` in a loop. Put the rest of the work in the `else` branch.
-- Every `if`, `else` and loop body has braces, even for one line.
+- In languages with braced blocks, every `if`, `else` and loop body has braces, even for one line. Elsewhere, use the language's own block syntax.
 - One job per function. If you need "and" to describe it, split it.
+- Keep functions small: about 50 lines at most, not counting blank lines. Move each step into a function named after what it does. The larger function then reads as a short list of steps, and each step can be read, tested and debugged alone.
+- Deep nesting is also a sign to extract a function. Without early returns, small functions keep each branch short.
 - More than 3 parameters: pass one object with named fields (or the language's equivalent: keyword arguments, a struct).
 - Do not change arguments. Return new values. Copy when you need a changed version.
 - No immediately invoked functions (`(async () => { ... })()`), anywhere. Name the function, then call it: `const result = runCleanup()`.

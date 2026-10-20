@@ -13,6 +13,7 @@ Split components into two kinds. This is the container and presentational (smart
 - A **page** (or container) reads data hooks, owns URL and screen state, and composes parts.
 - A **part** (presentational) takes props and calls back through `on*` props. No data fetching, no router, no global state. That makes it easy to test and reuse.
 - When a page file grows a modal body, a second list or a pure calculation, move it to its own file in the same feature folder.
+- Keep components small, like functions (about 50 lines). Split a large one into smaller components. A piece used once, with no state or hooks of its own, can be a `renderX()` function in the same file instead.
 - Pure logic goes in its own module, not in a component, and one component per file (see code-standards, functions-and-data.md and modules-and-files.md).
 
 ## Do not repeat markup

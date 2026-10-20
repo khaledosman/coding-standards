@@ -23,6 +23,7 @@ Every TypeScript project uses these unless a framework requires its own tool (sa
   | named exports only (override for `*.config.ts`) | `import/no-default-export` |
   | no namespace imports | `import/no-namespace` |
   | braces on every `if`, `else` and loop body | `curly` with `"all"` |
+  | small functions | `max-lines-per-function` (`max: 50`, `skipBlankLines: true`, off for tests) and `complexity` (`max: 15`) |
   | no `export *` | `oxc/no-barrel-file` with `{ "threshold": 0 }` (the default of 100 lets almost every file through) |
   | file extensions in imports | `import/extensions` |
   | layer import rules per folder | `no-restricted-imports` in per-folder overrides |
@@ -34,7 +35,7 @@ Every TypeScript project uses these unless a framework requires its own tool (sa
 ## Biome (accepted fallback)
 A project that already uses Biome may keep it. Do not mix Biome with oxlint or oxfmt in one repo.
 - `biome check .` in CI, `biome check --write .` to fix.
-- The same rules stay on as errors: `noExplicitAny`, `noNonNullAssertion`, `noFloatingPromises`, `noDefaultExport` (with an override for `*.config.ts`), `noNamespaceImport`, `noBarrelFile`, `noReExportAll`, `useImportExtensions`, and `noRestrictedImports` overrides per folder, and `useBlockStatements` for braces.
+- The same rules stay on as errors: `noExplicitAny`, `noNonNullAssertion`, `noFloatingPromises`, `noDefaultExport` (with an override for `*.config.ts`), `noNamespaceImport`, `noBarrelFile`, `noReExportAll`, `useImportExtensions`, and `noRestrictedImports` overrides per folder, `useBlockStatements` for braces, `noExcessiveLinesPerFunction` (`maxLines: 50`, `skipBlankLines: true`, off for test files) and `noExcessiveCognitiveComplexity` (`maxAllowedComplexity: 15`).
 - Two GritQL plugins catch what Biome has no rule for: [no-early-exit.grit](../../templates/biome/no-early-exit.grit) and [no-iife.grit](../../templates/biome/no-iife.grit). Copy both from `templates/biome/` to `biome-plugins/` and list them in `biome.json` under `"plugins"`.
 - Same format settings as above.
 
