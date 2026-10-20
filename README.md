@@ -32,8 +32,8 @@ Universal skills:
 Tool skills: `typescript`, `react`, `ionic-capacitor`, `fastify-prisma`, `vitest-playwright`, `github-actions`.
 
 ## A new project
-Add an `AGENTS.md` (with a one-line `CLAUDE.md` that holds `@AGENTS.md`) that lists the repo layout, the commands, and which tool skills apply. Put project facts (domain words, paths, vendors, concrete test fakes, deploy targets) in one project skill in `.agents/skills/<project>/`. Do not copy rules from here into the project.
+Copy [templates/AGENTS.md](templates/AGENTS.md) to the repo root, fill in the layout, commands and skill table, and add a one-line `CLAUDE.md` that holds `@AGENTS.md`. Put project facts (domain words, paths, vendors, concrete test fakes, deploy targets) in one project skill in `.agents/skills/<project>/`. Do not copy rules from here into the project.
 
 ## Limits
-- The links live on this machine. Cloud sessions and CI agents do not see them. For those, add this repo to the project as a git submodule and point the project's `AGENTS.md` at it.
+- The links live on this machine. Cloud sessions and CI agents do not see them. The project `AGENTS.md` (from the template) tells those agents to clone this repo and run `install.sh`.
 - Other agents (Codex, Cursor) read their own folders. Link `skills/` there too if you use them.
