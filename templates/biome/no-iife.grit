@@ -1,5 +1,5 @@
 engine biome(1.0)
-language js
+language js(typescript, jsx)
 
 JsCallExpression(callee=JsParenthesizedExpression(expression=or {
   JsArrowFunctionExpression(),

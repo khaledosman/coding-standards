@@ -23,12 +23,13 @@ Every TypeScript project uses these unless a framework requires its own tool (sa
   | named exports only (override for `*.config.ts`) | `import/no-default-export` |
   | no namespace imports | `import/no-namespace` |
   | braces on every `if`, `else` and loop body | `curly` with `"all"` |
-  | small functions | `max-lines-per-function` (`max: 50`, `skipBlankLines: true`, off for tests) and `complexity` (`max: 15`) |
+  | small functions | `max-lines-per-function` (`max: 50`, `skipBlankLines: true`, off for tests) and `complexity` (`max: 10`) |
   | no `export *` | `oxc/no-barrel-file` with `{ "threshold": 0 }` (the default of 100 lets almost every file through) |
   | file extensions in imports | `import/extensions` |
   | layer import rules per folder | `no-restricted-imports` in per-folder overrides |
 - oxlint has no rule for barrel files made of `export { x } from` lines. Catch those in review: an `index.ts` that only re-exports is a finding.
 - ESLint plugins that oxlint does not cover natively (like the React Compiler rules in `eslint-plugin-react-hooks`) run through oxlint's JS plugin support. Never add ESLint next to oxlint for them.
+- oxlint's `complexity` counts paths through a function (cyclomatic). Biome's `noExcessiveCognitiveComplexity` scores how hard a function is to read (cognitive), so the same number does not flag the same functions. Treat 10 and 15 as starting points and lower them if large functions still pass.
 - oxlint has no rule for early exits (an `if` with no `else` that ends in `return` or `continue`) or for immediately invoked functions. Catch those in review.
 - Format: 2 spaces, line width 120, single quotes, no semicolons. JSX attributes keep double quotes.
 

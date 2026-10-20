@@ -1,5 +1,5 @@
 engine biome(1.0)
-language js
+language js(typescript, jsx)
 
 // An if with no else whose block ends in return or continue is an early exit.
 // Branch with if / else if / else instead, so a reader can skip the blocks that do not apply.
