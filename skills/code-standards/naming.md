@@ -23,8 +23,8 @@ if (u.sub && !p.arch) await arch(t, true)
 ## Files
 - A file is named after the main thing it holds: `TaskCard.tsx` holds `TaskCard`, `formatDueDate.ts` holds `formatDueDate`.
 - Use the language's casing for file names. The stack skill sets it where the language has no rule.
-- A test file has the same name plus the language's test marker: `taskService.test.ts`, `test_task_service.py`, `task_service_test.go`.
-- No dots inside the base name for roles (`task.service.ts` is wrong, `taskService.ts` is right). The role is part of the name.
+- A test file has the same name plus the language's test marker: `task-service.test.ts`, `test_task_service.py`, `task_service_test.go`.
+- No dots inside the base name for roles (`task.service.ts` is wrong, `task-service.ts` is right). The role is part of the name.
 
 ## The naming map
 One concept keeps one name from the database to the screen. Only the casing changes.

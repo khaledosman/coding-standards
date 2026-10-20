@@ -59,4 +59,4 @@ test.each([
 ## Speed
 - Unit and component tests run in milliseconds. If one is slow, it probably waits on real time or does real I/O.
 - Keep test files focused. Split a file when it has several unrelated groups, so tests run in parallel.
-- Tests sit next to the code they test: `taskService.ts` and `taskService.test.ts`.
+- Tests sit next to the code they test: `task-service.ts` and `task-service.test.ts`.

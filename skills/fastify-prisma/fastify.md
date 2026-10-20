@@ -28,7 +28,7 @@ export const taskController: FastifyPluginAsyncZod<{ taskService: TaskService }>
 - Bodies use `z.strictObject` (see typescript, compiler-and-types.md).
 
 ## Error handler
-- `plugins/errorHandler.ts` sets `setErrorHandler`. It maps each `AppError` code to its HTTP status in one table, `HTTP_STATUS_BY_ERROR_CODE`, typed as `Record<ErrorCode, number>`, so a new code fails the build until it has a status.
+- `plugins/error-handler.ts` sets `setErrorHandler`. It maps each `AppError` code to its HTTP status in one table, `HTTP_STATUS_BY_ERROR_CODE`, typed as `Record<ErrorCode, number>`, so a new code fails the build until it has a status.
 - Zod validation errors become `400` with code `VALIDATION_FAILED`.
 - Anything else becomes `500` with code `INTERNAL_ERROR`. Log the real error and report it to error tracking.
 - Also set `setNotFoundHandler` so unknown routes use the same error shape.
@@ -38,7 +38,7 @@ export const taskController: FastifyPluginAsyncZod<{ taskService: TaskService }>
 - Serve the reference page with Scalar at `/docs` and the spec at `/docs/openapi.json`. On by default except in production (a config flag such as `API_DOCS_ENABLED`).
 - Do not set `tags`. Derive them from the first path segment in a transform.
 - Field descriptions come from Zod `.meta({ description: "..." })`.
-- A test (`apiDocs.test.ts`) fails if a route has no `summary`.
+- A test (`api-docs.test.ts`) fails if a route has no `summary`.
 
 ## CORS, helmet, rate limits
 - `@fastify/cors` with an explicit origin list from config. `credentials` off.
