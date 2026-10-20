@@ -28,7 +28,7 @@ These rules do not depend on a test tool. Stack skills add the how-to for each t
 - Mock our own modules, services, repositories, the database or the data-fetching layer.
 - Sleeps, fixed waits, or a bigger timeout to make a test pass.
 - Retries to hide a flaky test.
-- Large snapshots of components or responses.
+- Snapshots of components or pages, or large snapshots of responses.
 - Logic in tests (loops, `if`, calculations that repeat the code under test).
 - Tests that depend on other tests or on running in a certain order.
 - Skipped or focused tests in a merged change.

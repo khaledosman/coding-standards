@@ -54,9 +54,9 @@ ORDER BY p.created_at DESC, t.created_at ASC;
 Money-like changes are one conditional update, never read, check, then write:
 ```sql
 UPDATE balances
-SET available_cents = available_cents - $2,
-    reserved_cents = reserved_cents + $2
-WHERE user_id = $1 AND available_cents >= $2;
+SET available_micros = available_micros - $2,
+    reserved_micros = reserved_micros + $2
+WHERE user_id = $1 AND available_micros >= $2;
 ```
 If no row changed, the balance was too low: throw `AppError("BALANCE_EXHAUSTED", "Not enough balance")`. The error has a code and a message, never an HTTP status (see structure.md).
 

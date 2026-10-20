@@ -13,7 +13,7 @@ Every change is checked the same way before it merges, and only `main` reaches p
 - Run the full checks on every pull request: lint, type check, unit and integration tests, build, dependency audit, and a check that the database schema matches the migrations. See [pipeline.md](pipeline.md).
 - Give every workflow and job the minimum permissions it needs. Read-only by default.
 - Pin third-party CI steps and base images to an exact version or digest.
-- Cancel an older run when a newer push to the same branch starts.
+- Cancel an older check run when a newer push to the same branch starts. Never cancel a deploy or release that is running. Queue them.
 - Keep production secrets in a protected environment that needs a reviewer.
 - Run database migrations as their own step before the new version takes traffic.
 - Take build numbers from CI. Take the version name from one file in the repo. See [releases.md](releases.md).

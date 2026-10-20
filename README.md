@@ -16,7 +16,7 @@ Edits in this repo take effect right away, because the skills are links. Run `in
 | Path | What |
 |---|---|
 | `always.md` | Rules for every task: which skills to load, working rules, writing style, comments, review output |
-| `skills/*-standards`, `skills/review` | Universal rules. No language, framework or vendor names |
+| `skills/*-standards`, `skills/review`, `skills/git-workflow`, `skills/pr-cycle` | Universal rules. No language, framework or vendor names |
 | `skills/<tool>` | Rules for one tool. They add to the universal rules, never contradict them |
 
 Universal skills:
@@ -35,5 +35,6 @@ Tool skills: `typescript`, `react`, `ionic-capacitor`, `fastify-prisma`, `vitest
 Copy [templates/AGENTS.md](templates/AGENTS.md) to the repo root, fill in the layout, commands and skill table, and add a one-line `CLAUDE.md` that holds `@AGENTS.md`. Put project facts (domain words, paths, vendors, concrete test fakes, deploy targets) in one project skill in `.agents/skills/<project>/`. Do not copy rules from here into the project.
 
 ## Limits
-- The links live on this machine. Cloud sessions and CI agents do not see them. The project `AGENTS.md` (from the template) tells those agents to clone this repo and run `install.sh`.
-- Other agents (Codex, Cursor) read their own folders. Link `skills/` there too if you use them.
+- `install.sh` is for Claude Code. The links live on this machine, so cloud sessions and CI agents do not see them. The project `AGENTS.md` (from the template) tells those agents to clone this repo and run `install.sh`.
+- Other agents (Codex, Cursor) do not read `~/.claude/skills`. The template tells them to read `always.md` and `skills/<name>/SKILL.md` from the clone directly.
+- `/pr-cycle` is a Claude Code command. Other agents follow `skills/pr-cycle/SKILL.md` as a checklist.

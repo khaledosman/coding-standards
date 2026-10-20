@@ -6,8 +6,9 @@ The naming rules are in [code-standards, naming.md](../code-standards/naming.md)
 ```tsx
 function handleSubmit(event: FormEvent<HTMLFormElement>) {
   event.preventDefault()
-  const title = new FormData(event.currentTarget).get("title")
-  createTask({ projectId, title: String(title) })
+  const input = createTaskSchema.safeParse(Object.fromEntries(new FormData(event.currentTarget)))
+  if (!input.success) return showFieldErrors(input.error)
+  createTask({ projectId, ...input.data })
 }
 
 <form onSubmit={handleSubmit}>

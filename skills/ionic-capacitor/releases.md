@@ -11,7 +11,7 @@ How a Capacitor app reaches users. The general rules (versions, signing, staged 
 If you are not sure, it is a store release. Mark any pull request that changes the native side as needing a store release.
 
 ## Live updates
-The channel, timing and rollback rules are in ci-cd-standards, releases.md. Build the web assets and run `npx cap sync` before creating a bundle, the same way a store build does. Native project rules are in native.md.
+The channel, timing and rollback rules are in ci-cd-standards, releases.md. Build the web assets and run `pnpm exec cap sync` before creating a bundle, the same way a store build does. Native project rules are in native.md.
 
 ## fastlane layout
 ```

@@ -36,6 +36,6 @@ Applies to chat replies, docs, comments, commit messages, PR text, plans and use
 
 ## Adding or changing guidance
 - Put each rule in exactly one place: the narrowest file that covers it. Link to it from other places. Never copy it.
-- Universal skills (`*-standards`, `review`) name no language, framework or vendor. Tool skills hold what is specific to one tool. Project facts go in the project's own skill.
+- Universal skills (`*-standards`, `review`, `git-workflow`, `pr-cycle`) name no language, framework or vendor. Tool skills hold what is specific to one tool. Project facts go in the project's own skill.
 - A skill's `SKILL.md` holds its critical rules and an index of topic files. A topic file holds the details for one subject.
 - When you add a topic file, add it to its skill's index in the same change.

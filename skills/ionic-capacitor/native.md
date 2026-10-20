@@ -32,6 +32,6 @@ The API must allow the native app origins: `capacitor://localhost` on iOS and `h
 External links open with `@capacitor/browser` on native.
 
 ## Native projects
-- `ios/` and `android/` are committed. Run `npx cap sync` after adding a plugin or changing `capacitor.config.ts`.
+- `ios/` and `android/` are committed. Run `pnpm exec cap sync` after adding a plugin or changing `capacitor.config.ts`.
 - Never edit generated web assets inside the native folders.
-- App id, version and build numbers are set by CI (see releases.md), not by hand.
+- Version and build numbers are set by CI (see releases.md), not by hand. App ids live in the fastlane `Appfile`.
