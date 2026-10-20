@@ -11,7 +11,7 @@ How to apply [code-standards](../code-standards/SKILL.md) in TypeScript. The gen
 
 **Always**
 - `strict` with `noUncheckedIndexedAccess` and the other settings in [compiler-and-types.md](compiler-and-types.md). `typecheck` must pass.
-- camelCase for variables, functions, object keys and JSON fields. PascalCase for types and components. SCREAMING_SNAKE_CASE for true constants. File names: `PascalCase.tsx` for a component and `PascalCase.ts` for a class. A file whose main export is one function takes that function's name: `formatDueDate.ts`, `useTaskList.ts`. Every other file is kebab-case: `task-service.ts`, `query-keys.ts`. A camelCase name on any other file reads like a variable. Folders are kebab-case: `voice-bench/`.
+- camelCase for variables, functions, object keys and JSON fields. PascalCase for types and components. SCREAMING_SNAKE_CASE for true constants. File names: `PascalCase.tsx` for a component and `PascalCase.ts` for a class. A file whose main export is one function or value takes that export's name: `formatDueDate.ts`, `useTaskList.ts`, `taskController.ts`. Every other file is kebab-case: `task-service.ts`, `query-keys.ts`. A camelCase name on any other file reads like a variable. Folders are kebab-case: `voice-bench/`.
 - Zod schemas at every boundary. Derive types with `z.infer`. See [compiler-and-types.md](compiler-and-types.md).
 - `unknown` at an untyped boundary, then narrow it.
 - A fixed set of values is an `as const` array plus a derived union and `z.enum`.

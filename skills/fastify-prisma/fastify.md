@@ -28,7 +28,7 @@ export const taskController: FastifyPluginAsyncZod<{ taskService: TaskService }>
 - Bodies use `z.strictObject` (see typescript, compiler-and-types.md).
 
 ## Error handler
-- `plugins/error-handler.ts` sets `setErrorHandler`. It maps each `AppError` code to its HTTP status in one table, `HTTP_STATUS_BY_ERROR_CODE`, typed as `Record<ErrorCode, number>`, so a new code fails the build until it has a status.
+- `plugins/errorHandler.ts` sets `setErrorHandler`. It maps each `AppError` code to its HTTP status in one table, `HTTP_STATUS_BY_ERROR_CODE`, typed as `Record<ErrorCode, number>`, so a new code fails the build until it has a status.
 - Zod validation errors become `400` with code `VALIDATION_FAILED`.
 - Anything else becomes `500` with code `INTERNAL_ERROR`. Log the real error and report it to error tracking.
 - Also set `setNotFoundHandler` so unknown routes use the same error shape.
