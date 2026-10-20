@@ -1,0 +1,8 @@
+language js
+
+JsCallExpression(callee=JsParenthesizedExpression(expression=or {
+  JsArrowFunctionExpression(),
+  JsFunctionExpression()
+})) as $call where {
+  register_diagnostic(span=$call, message="Immediately invoked function. Name the function and call it.")
+}

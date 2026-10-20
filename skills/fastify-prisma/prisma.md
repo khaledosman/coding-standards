@@ -33,7 +33,9 @@ const { count } = await tx.balance.updateMany({
   where: { userId, availableMicros: { gte: amountMicros } },
   data: { availableMicros: { decrement: amountMicros }, reservedMicros: { increment: amountMicros } },
 })
-if (count === 0) throw new AppError("BALANCE_EXHAUSTED", "Not enough balance")
+if (count === 0) {
+  throw new AppError('BALANCE_EXHAUSTED', 'Not enough balance')
+}
 ```
 
 ## Raw SQL

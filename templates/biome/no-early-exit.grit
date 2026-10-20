@@ -1,0 +1,19 @@
+language js
+
+// An if with no else whose block ends in return or continue is an early exit.
+// Branch with if / else if / else instead, so a reader can skip the blocks that do not apply.
+JsIfStatement(consequent=$then, else_clause=.) as $if where {
+  $then <: or {
+    JsReturnStatement(),
+    JsContinueStatement(),
+    JsBlockStatement(statements=[
+      ...,
+
+      or {
+        JsReturnStatement(),
+        JsContinueStatement()
+      },
+    ])
+  },
+  register_diagnostic(span=$if, message="Early exit. Use if / else if / else branches instead of an if that returns or continues.")
+}

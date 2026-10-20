@@ -4,8 +4,8 @@
 Every React project turns on the React Compiler. It memoizes components and values at build time.
 - With Vite 8 and `@vitejs/plugin-react` 6, run the compiler through the Babel plugin for Rolldown, for the whole app (not opt-in per file):
   ```ts
-  import babel from "@rolldown/plugin-babel"
-  import react, { reactCompilerPreset } from "@vitejs/plugin-react"
+  import babel from '@rolldown/plugin-babel'
+  import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 
   plugins: [react(), babel({ presets: [reactCompilerPreset()] })]
   ```

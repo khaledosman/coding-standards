@@ -58,7 +58,7 @@ SET available_micros = available_micros - $2,
     reserved_micros = reserved_micros + $2
 WHERE user_id = $1 AND available_micros >= $2;
 ```
-If no row changed, the balance was too low: throw `AppError("BALANCE_EXHAUSTED", "Not enough balance")`. The error has a code and a message, never an HTTP status (see structure.md).
+If no row changed, the balance was too low: throw `AppError('BALANCE_EXHAUSTED', 'Not enough balance')`. The error has a code and a message, never an HTTP status (see structure.md).
 
 ## Transactions
 - Related writes share one transaction and commit together (see structure.md).

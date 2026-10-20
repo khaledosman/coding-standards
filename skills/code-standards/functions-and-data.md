@@ -13,7 +13,9 @@ const hasOverdue = tasks.some((task) => task.isOverdue)
 // Bad
 const openTasks = []
 for (const task of tasks) {
-  if (!task.isDone) openTasks.push(task)
+  if (!task.isDone) {
+    openTasks.push(task)
+  }
 }
 ```
 
@@ -26,11 +28,28 @@ for (const task of tasks) {
 Business rules that do not need I/O (price math, due date rules, grouping, permission rules) live in their own module as pure functions. That makes them easy to test and reuse. UI components, routes and services call them.
 
 ## Function shape
-- Return early for errors and edge cases. Keep the main path unindented.
+- Branch with `if` / `else if` / `else`. When you read or debug, one chain shows which blocks apply and which you can skip.
+  ```ts
+  // Wrong: three early exits, so every line below each one depends on the ones above
+  if (event !== undefined) { return { value: event, done: false } }
+  if (failure) { throw failure.error }
+  return { value: undefined, done: true }
+
+  // Right: one chain, one block per case
+  if (event !== undefined) {
+    return { value: event, done: false }
+  } else if (failure) {
+    throw failure.error
+  } else {
+    return { value: undefined, done: true }
+  }
+  ```
+- No early `return` and no guard `continue` in a loop. Put the rest of the work in the `else` branch.
+- Every `if`, `else` and loop body has braces, even for one line.
 - One job per function. If you need "and" to describe it, split it.
 - More than 3 parameters: pass one object with named fields (or the language's equivalent: keyword arguments, a struct).
 - Do not change arguments. Return new values. Copy when you need a changed version.
-- No inline immediately invoked functions inside expressions or templates. Compute the value above, or extract a function.
+- No immediately invoked functions (`(async () => { ... })()`), anywhere. Name the function, then call it: `const result = runCleanup()`.
 
 ## Dates and money
 - Store and send time as ISO 8601 UTC strings. Convert to local time only for display.

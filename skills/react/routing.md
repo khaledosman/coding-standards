@@ -6,7 +6,7 @@ The universal routing rules (one routes file, paths as constants, safe navigatio
 Every page is lazy loaded. `React.lazy` needs a default export, so map the named export:
 ```tsx
 const ProjectPage = lazy(() =>
-  import("#/features/projects/ProjectPage.tsx").then((module) => ({ default: module.ProjectPage })),
+  import('#/features/projects/ProjectPage.tsx').then((module) => ({ default: module.ProjectPage })),
 )
 ```
 

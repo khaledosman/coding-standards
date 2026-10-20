@@ -16,7 +16,7 @@ jsdom has no layout, no real events for custom elements, and no media or audio A
 
 ## Finding and acting
 - Locators from `vitest/browser`: `page.getByRole`, `page.getByLabelText`, `page.getByText`, then `page.getByTestId` with a comment saying why.
-- Act with `await locator.click()`, `await locator.fill("...")`, or `userEvent` from `vitest/browser`. They drive a real browser.
+- Act with `await locator.click()`, `await locator.fill('...')`, or `userEvent` from `vitest/browser`. They drive a real browser.
 - Overlays (modals, toasts, alerts) often render outside the page root. `page` locators find them anywhere.
 - Render through the real app shell and routes at a path (a `renderApp(path)` helper), with a fresh data cache and retries off. Do not render a page component alone.
 

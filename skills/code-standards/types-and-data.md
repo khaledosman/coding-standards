@@ -31,10 +31,10 @@ Model anything with states as a union with a `type` or `status` field, not a bag
 
 ```ts
 type SyncState =
-  | { status: "idle" }
-  | { status: "syncing"; startedAt: number }
-  | { status: "synced"; syncedAt: number }
-  | { status: "error"; code: ErrorCode }
+  | { status: 'idle' }
+  | { status: 'syncing'; startedAt: number }
+  | { status: 'synced'; syncedAt: number }
+  | { status: 'error'; code: ErrorCode }
 ```
 
 Handle every case, and make the compiler fail when a new case is added and not handled (an exhaustive `switch`, `match`, or a lint rule). In Rust this is an `enum` with data. In Python, a union of dataclasses with `match`.
@@ -43,7 +43,7 @@ Handle every case, and make the compiler fail when a new case is added and not h
 A fixed set of allowed values is one constant list. The type and the schema both come from it, so there is one place to add a value.
 
 ```ts
-export const PRIORITIES = ["low", "medium", "high"] as const
+export const PRIORITIES = ['low', 'medium', 'high'] as const
 export type Priority = (typeof PRIORITIES)[number]
 ```
 

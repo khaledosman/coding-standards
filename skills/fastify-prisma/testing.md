@@ -20,7 +20,7 @@ How to apply [testing-standards](../testing-standards/SKILL.md) here. The princi
 Start the test app with `app.listen({ port: 0 })` and connect a real WebSocket client with a ticket. Close the app in `afterAll`.
 
 ## Counting queries
-To prove a list has no N+1, create the Prisma client with `log: [{ emit: "event", level: "query" }]` in tests, count `$on("query")` events around the request, and assert the count stays the same with 2 rows and with 20.
+To prove a list has no N+1, create the Prisma client with `log: [{ emit: 'event', level: 'query' }]` in tests, count `$on('query')` events around the request, and assert the count stays the same with 2 rows and with 20.
 
 ## Time
 Pass a fake `clock` through `createTestApp()` and move it forward. Never wait on real time for expiries or jobs.

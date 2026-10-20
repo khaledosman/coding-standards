@@ -12,7 +12,7 @@ App text (buttons, labels, errors, headers) goes through i18n. Content (what use
 
 ## Keys and strings
 - Keys are camelCase and describe the meaning, not the words: `tasks.archiveButton`, `billing.daysLeft`.
-- Never build sentences by joining strings. Use interpolation: `t("billing.daysLeft", { count })`.
+- Never build sentences by joining strings. Use interpolation: `t('billing.daysLeft', { count })`.
 - Use the translation library's plural forms (all CLDR plural categories, not only "one" and "other") for anything with a count.
 - Error messages come from error codes: ``t(`errors.${code}`)``. Every error code has a key.
 - Keep strings short. Phone screens are small and some languages are 30% longer than English.
