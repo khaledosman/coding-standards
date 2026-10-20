@@ -10,7 +10,7 @@ Every package's `tsconfig.json` extends one `tsconfig.base.json` at the repo roo
 The general rule is in [code-standards, types-and-data.md](../code-standards/types-and-data.md). In TypeScript the schema tool is Zod.
 
 ```ts
-// packages/shared/src/tasks/taskSchema.ts
+// packages/shared/src/tasks/task-schema.ts
 export const taskSchema = z.object({
   id: z.uuid(),
   title: z.string().min(1).max(200),

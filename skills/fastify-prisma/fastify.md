@@ -38,7 +38,7 @@ export const taskController: FastifyPluginAsyncZod<{ taskService: TaskService }>
 - Serve the reference page with Scalar at `/docs` and the spec at `/docs/openapi.json`. On by default except in production (a config flag such as `API_DOCS_ENABLED`).
 - Do not set `tags`. Derive them from the first path segment in a transform.
 - Field descriptions come from Zod `.meta({ description: "..." })`.
-- A test (`apiDocs.test.ts`) fails if a route has no `summary`.
+- A test (`api-docs.test.ts`) fails if a route has no `summary`.
 
 ## CORS, helmet, rate limits
 - `@fastify/cors` with an explicit origin list from config. `credentials` off.

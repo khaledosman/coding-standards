@@ -3,7 +3,7 @@
 The general rules are in frontend-standards, mobile-web.md. This file covers Capacitor.
 
 ## Native calls go through wrappers
-- All Capacitor plugin calls live in `src/shared/native/` (`appState.ts`, `keyboard.ts`, `haptics.ts`, `secureStorage.ts`, `network.ts`).
+- All Capacitor plugin calls live in `src/shared/native/` (`app-state.ts`, `keyboard.ts`, `haptics.ts`, `secure-storage.ts`, `network.ts`).
 - Each wrapper checks `Capacitor.isNativePlatform()` and has a web fallback (or does nothing on web).
 - Features import the wrapper, never `@capacitor/*` directly.
 - Use official `@capacitor/*` plugins first. A community plugin needs a reason in the PR.
@@ -16,7 +16,7 @@ The general rules are in frontend-standards, mobile-web.md. This file covers Cap
 - Configure `@capacitor/keyboard` resize mode in `capacitor.config.ts`, not per screen. Test inputs with the keyboard open on iOS and Android.
 
 ## Storage
-- The auth token is stored only through `src/shared/native/secureStorage.ts`: iOS Keychain and Android Keystore on native, `localStorage` on web.
+- The auth token is stored only through `src/shared/native/secure-storage.ts`: iOS Keychain and Android Keystore on native, `localStorage` on web.
 - `@capacitor/preferences` for small non-secret settings (theme, last tab).
 
 ## Network

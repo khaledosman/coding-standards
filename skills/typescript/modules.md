@@ -14,7 +14,7 @@ export function formatDueDate(dueDate: string): string { ... }
 - `#/` points to the package's `src/`. It is a Node subpath import, set in each `package.json` as `"imports": { "#/*": "./src/*" }`. Node, Vite, Vitest and TypeScript all read it natively. No `tsconfig` `paths`, no bundler aliases.
 - Use `#/` for every import inside the same package, even from the same folder. One style, no `./` or `../`.
 - Always write the file extension: `.ts` or `.tsx`. Node runs TypeScript directly and needs it. The linter enforces it (see tooling.md).
-- Import another workspace package by its name and file path: `import { taskSchema } from "@<scope>/shared/tasks/taskSchema.ts"`. This works through the `exports` field in that package's `package.json`, not a barrel.
+- Import another workspace package by its name and file path: `import { taskSchema } from "@<scope>/shared/tasks/task-schema.ts"`. This works through the `exports` field in that package's `package.json`, not a barrel.
 
 ## Type-only imports
 `verbatimModuleSyntax` is on, so a type import must say so: `import type { Task } from "..."`, or `import { type Task, taskSchema } from "..."`.

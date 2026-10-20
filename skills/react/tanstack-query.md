@@ -4,7 +4,7 @@ How the rules in [frontend-standards, data-fetching.md](../frontend-standards/da
 
 ## Query hooks
 - One module per domain in `src/shared/api/` exports the hooks: `useTasks()`, `useProject(projectId)`.
-- Every query key root is a constant in `src/shared/api/queryKeys.ts`. Never an inline string.
+- Every query key root is a constant in `src/shared/api/query-keys.ts`. Never an inline string.
 - Components call hooks, never `useQuery` with an inline `queryFn`.
 - Freshness is `staleTime`, set per query.
 - Set the retry rule from data-fetching.md once in the `QueryClient` defaults (a `retry` function that checks the status).

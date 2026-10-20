@@ -2,7 +2,7 @@
 
 ## Organize by feature or domain
 - Top-level folders are features or domains (`tasks/`, `billing/`, `auth/`), not technical kinds (`controllers/`, `services/`, `components/`, `hooks/`, `utils/`).
-- Inside a feature, split by layer or kind when it helps: `tasks/taskService.ts`, `tasks/TaskCard.tsx`.
+- Inside a feature, split by layer or kind when it helps: `tasks/task-service.ts`, `tasks/TaskCard.tsx`.
 - Everything a feature needs lives in its folder. Deleting a feature means deleting one folder.
 - A feature does not reach into another feature's files. It goes through that feature's public entry (its service or its pages), or the shared code moves to a shared folder.
 - Code moves to a shared folder only when two or more features use it.
