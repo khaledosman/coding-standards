@@ -19,7 +19,7 @@ Ionic React is the design system. Its components come with platform styles, touc
 | Loading | `IonSpinner` inline, `IonSkeletonText` for content placeholders. Avoid full-screen `IonLoading` |
 | Pull to refresh | `IonRefresher` calling the query's `refetch` |
 | Endless list | `IonInfiniteScroll` with `useInfiniteQuery` |
-| Icons | `IonIcon` with named imports from `ionicons/icons` (`import { add } from "ionicons/icons"`) |
+| Icons | `IonIcon` with named imports from `ionicons/icons` (`import { add } from 'ionicons/icons'`) |
 | Layout grid | Flex or grid in a CSS module. `IonGrid` only for real grids |
 
 ## Events

@@ -34,7 +34,7 @@ The rules are in [code-standards, types-and-data.md](../code-standards/types-and
 
 ## Unions instead of enums
 ```ts
-export const PRIORITIES = ["low", "medium", "high"] as const
+export const PRIORITIES = ['low', 'medium', 'high'] as const
 export type Priority = (typeof PRIORITIES)[number]
 export const prioritySchema = z.enum(PRIORITIES)
 ```
@@ -52,5 +52,5 @@ default: {
 - Use `satisfies` to check a literal against a type without widening it.
 - Use `readonly` arrays and `Readonly<T>` for data a function must not change.
 - Copy with spread, `toSorted`, `toSpliced`, `with`, or `structuredClone`. Never `sort` or `splice` an argument.
-- `forEach` only for a side effect with no result. Give it a block body: `ids.forEach((id) => { params.append("id", id) })`.
+- `forEach` only for a side effect with no result. Give it a block body: `ids.forEach((id) => { params.append('id', id) })`.
 - Distinct IDs, when needed, are branded types.

@@ -9,14 +9,18 @@ Read the line out loud. If it does not sound like a sentence a person would say,
 
 ```ts
 // Good: reads as a sentence
-if (user.hasActiveSubscription && !project.isArchived) await archiveTask(task)
+if (user.hasActiveSubscription && !project.isArchived) {
+  await archiveTask(task)
+}
 const canAssignTask = hasEditAccess(user, project) && !task.isDone
 
 // Bad: the reader has to decode it
-if (u.sub && !p.arch) await arch(t, true)
+if (u.sub && !p.arch) {
+  await arch(t, true)
+}
 ```
 
-- Give a complex condition a name: `const isFreePlanFull = plan === "free" && projectCount >= MAX_FREE_PROJECTS`, then `if (isFreePlanFull)`.
+- Give a complex condition a name: `const isFreePlanFull = plan === 'free' && projectCount >= MAX_FREE_PROJECTS`, then `if (isFreePlanFull)`.
 - Name things positively. `isEnabled`, never `isNotEnabled`, or `isDisabled` next to an `isEnabled` elsewhere. Never write a double negative like `!isNotFound`.
 - No bare `true` or `false` arguments. `sendLoginCode(email, true)` says nothing at the call site. Pass an options object (`sendLoginCode(email, { isResend: true })`) or write two functions.
 

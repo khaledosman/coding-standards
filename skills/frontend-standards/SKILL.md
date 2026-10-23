@@ -14,6 +14,7 @@ Also apply [code-standards](../code-standards/SKILL.md), and [testing-standards]
 **Always**
 - Use the design system's components first. Write your own only when it has none. See [components.md](components.md).
 - Pages (containers) read data and own screen state. Parts (presentational components) take props and call back through `on*` props. See [components.md](components.md).
+- Keep components small. Split a large one into smaller components or `renderX()` functions. See [components.md](components.md).
 - Style with design tokens from one source. No raw colors or pixel sizes outside it. See [theming.md](theming.md).
 - Fetch server data only through the data layer (one client, query functions per domain). The server-state cache is the only copy of server data. See [data-fetching.md](data-fetching.md).
 - Keep data that is already on screen while new data loads. Never blank a loaded screen to a spinner.

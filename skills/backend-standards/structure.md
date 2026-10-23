@@ -32,7 +32,7 @@ Schemas that a client also uses live in the shared package, not in the backend.
 
 ## Errors stay in their layer
 Each layer knows only its own job. Services, repositories and domain models do not know which transport called them, so they know nothing about HTTP status codes or any other transport detail.
-- Services and domain code throw (or return) a domain error with a code and a message (`AppError("TASK_NOT_FOUND", "Task not found")`). Never a status code, never a transport error type.
+- Services and domain code throw (or return) a domain error with a code and a message (`AppError('TASK_NOT_FOUND', 'Task not found')`). Never a status code, never a transport error type.
 - Repositories report data facts only: a missing row is an absent value, a unique violation becomes a domain conflict error. Never an HTTP concept.
 - Vendor adapters turn vendor errors into domain errors. Vendor error bodies never reach a client.
 - Errors bubble up to the entrypoint. Only the entrypoint maps the code for its transport, in one place per transport:

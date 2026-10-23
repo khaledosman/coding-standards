@@ -7,8 +7,11 @@ The naming rules are in [code-standards, naming.md](../code-standards/naming.md)
 function handleSubmit(event: FormEvent<HTMLFormElement>) {
   event.preventDefault()
   const input = createTaskSchema.safeParse(Object.fromEntries(new FormData(event.currentTarget)))
-  if (!input.success) return showFieldErrors(input.error)
-  createTask({ projectId, ...input.data })
+  if (input.success) {
+    createTask({ projectId, ...input.data })
+  } else {
+    showFieldErrors(input.error)
+  }
 }
 
 <form onSubmit={handleSubmit}>

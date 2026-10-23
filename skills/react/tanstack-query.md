@@ -12,9 +12,13 @@ How the rules in [frontend-standards, data-fetching.md](../frontend-standards/da
 ## Loading and errors
 ```tsx
 const { data, isPending, isError, error } = useTasks()
-if (isPending) return <TaskListSkeleton />
-if (isError && !data) return <ErrorState code={error.code} />
-return <TaskList tasks={data.items} />
+if (isPending) {
+  return <TaskListSkeleton />
+} else if (isError && !data) {
+  return <ErrorState code={error.code} />
+} else {
+  return <TaskList tasks={data.items} />
+}
 ```
 - In v5, `isPending` means "no data yet", so it needs no `&& !data`.
 - `isError && !data`: a failed refetch keeps its data. Keep showing it and report the error with a toast.

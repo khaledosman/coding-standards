@@ -1,0 +1,24 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+// An if with no else whose block ends in return, throw, continue or break is an early exit.
+// Branch with if / else if / else instead, so a reader can skip the blocks that do not apply.
+JsIfStatement(consequent=$then, else_clause=.) as $if where {
+  $then <: or {
+    JsReturnStatement(),
+    JsThrowStatement(),
+    JsContinueStatement(),
+    JsBreakStatement(),
+    JsBlockStatement(statements=[
+      ...,
+
+      or {
+        JsReturnStatement(),
+        JsThrowStatement(),
+        JsContinueStatement(),
+        JsBreakStatement()
+      },
+    ])
+  },
+  register_diagnostic(span=$if, message="Early exit. Use if / else if / else branches instead of an if that returns, throws, continues or breaks.")
+}

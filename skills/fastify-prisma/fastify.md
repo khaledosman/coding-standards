@@ -15,8 +15,8 @@ src/
 A controller is a Fastify plugin in `<domain>Controller.ts` that gets its service as an option:
 ```ts
 export const taskController: FastifyPluginAsyncZod<{ taskService: TaskService }> = async (app, { taskService }) => {
-  app.post("/v1/projects/:projectId/tasks", {
-    schema: { summary: "Create a task", params: projectParamsSchema, body: createTaskSchema, response: { 201: taskSchema } },
+  app.post('/v1/projects/:projectId/tasks', {
+    schema: { summary: 'Create a task', params: projectParamsSchema, body: createTaskSchema, response: { 201: taskSchema } },
   }, async (request, reply) => {
     const task = await taskService.createTask({ userId: request.user.id, projectId: request.params.projectId, ...request.body })
     return reply.code(201).send(toTaskResponse(task))
@@ -72,4 +72,4 @@ export const taskController: FastifyPluginAsyncZod<{ taskService: TaskService }>
 ## Shutdown hooks
 - `lib/shutdown.ts` runs the sequence from backend-standards, structure.md once: readiness to `shuttingDown`, drain wait (`SHUTDOWN_DRAIN_MS`), `app.close()`, `$disconnect()`, hard limit `SHUTDOWN_TIMEOUT_MS`.
 - Set `forceCloseConnections: "idle"` and `return503OnClosing: true`.
-- Long-lived resources (sockets, jobs, vendor streams) add their cleanup with `app.addHook("preClose", ...)` or `onClose`.
+- Long-lived resources (sockets, jobs, vendor streams) add their cleanup with `app.addHook('preClose', ...)` or `onClose`.
