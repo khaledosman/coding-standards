@@ -10,6 +10,7 @@ Every TypeScript project uses these unless a framework requires its own tool (sa
 | Lint | oxlint with type-aware rules on | ESLint |
 | Format | oxfmt | Prettier |
 | Running backend TypeScript | Node directly (see below) | tsx, ts-node, a build step |
+| HTTP server | Express 5 (see the express skill) | Fastify in new projects (a project that already uses it keeps it), Koa, Hapi, NestJS |
 
 ## Lint and format
 - oxlint lints with type-aware rules on (they use the real TypeScript compiler). oxfmt formats.
@@ -49,6 +50,6 @@ A project that already uses Biome may keep it. Do not mix Biome with oxlint or o
 
 ## Node runs TypeScript directly
 - The backend runs `.ts` files with Node's built-in type stripping. No build step, no `tsx`, no `ts-node`.
-- Development uses `node --watch`. The exact commands for a Fastify API are in the fastify-prisma skill (fastify.md, Running).
+- Development uses `node --watch`. The exact commands for an Express API are in the express skill (express.md, Running), and for a Fastify API in the fastify-prisma skill (fastify.md, Running).
 - That is why `erasableSyntaxOnly` and file extensions in imports are required (see compiler-and-types.md and modules.md).
 - The Node version comes from `.nvmrc` at the repo root and `engines` in the root `package.json`.
