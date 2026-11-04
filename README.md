@@ -29,7 +29,7 @@ Universal skills:
 - `git-workflow`: branches, Conventional Commits, pull requests
 - `pr-cycle`: run with `/pr-cycle <issue>`. Plan, implement, verify, review, open the PR, get CI green
 
-Tool skills: `typescript`, `react`, `ionic-capacitor`, `fastify-prisma`, `vitest-playwright`, `github-actions`.
+Tool skills: `typescript`, `react`, `ionic-capacitor`, `express`, `fastify-prisma`, `vitest-playwright`, `github-actions`. Express is the default HTTP framework for new backends.
 
 ## A new project
 Copy [templates/AGENTS.md](templates/AGENTS.md) to the repo root, fill in the layout, commands and skill table, and add a one-line `CLAUDE.md` that holds `@AGENTS.md`. Put project facts (domain words, paths, vendors, concrete test fakes, deploy targets) in one project skill in `.agents/skills/<project>/`. Do not copy rules from here into the project.

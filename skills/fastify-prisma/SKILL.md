@@ -7,6 +7,8 @@ description: Fastify, Prisma and PostgreSQL rules on top of backend-standards. U
 
 How to apply [backend-standards](../backend-standards/SKILL.md) with Fastify, Prisma and PostgreSQL. The rules (layers, API design, database, security) live there. This skill covers only how these tools do it.
 
+New backends use Express (see [express](../express/SKILL.md)). This skill is for projects that already use Fastify. Its [prisma.md](prisma.md) applies to Express projects too.
+
 Also apply [typescript](../typescript/SKILL.md), and [testing-standards](../testing-standards/SKILL.md) for tests.
 
 ## Critical rules
